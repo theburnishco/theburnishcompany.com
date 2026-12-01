@@ -29,36 +29,24 @@
 <header class="site-header" id="top"><div class="nav wrap"><a class="brand" href="index.html" aria-label="The Burnish Company home"><span class="logo-mark"><img src="photos/branding/burnish-logo.png" alt="The Burnish Company" class="logo-image"></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button><nav id="main-navigation" class="main-navigation"><a href="index.html#collections">Collections</a><a href="the-knight-lite.html" aria-current="page">The Knight Lite</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main>
 <section class="gallery-hero"><div class="wrap"><p class="eyebrow">THE BURNISH COMPANY · LEATHER GOODS</p><h1>The <em>Knight Lite.</em></h1><p class="gallery-intro">Individually made, for an individual purpose. Explore the details, materials, and craftsmanship of The Knight Lite.</p><a class="back-link" href="index.html#collections"><span>←</span> Back to The Burnish Company</a></div></section>
-<section class="product-gallery"><div class="wrap"><div class="gallery-topline"><p>THE KNIGHT LITE · PHOTO GALLERY</p><p id="photo-count">Loading photographs…</p></div><div id="knight-gallery" class="gallery-loading" aria-live="polite">Loading gallery photographs…</div></div></section>
+<section class="product-gallery"><div class="wrap"><div class="gallery-topline"><p>THE KNIGHT LITE · PHOTO GALLERY</p><p id="photo-count">Loading photographs…</p></div><div id="knight-gallery" class="gallery-grid">
+<figure class="gallery-item"><button type="button" aria-label="Enlarge Knight Lite photograph 1"><img src="photos/The%20Knight%20Lite/IMG_0757.jpeg" alt="The Knight Lite — photograph 1" loading="eager"></button><figcaption>THE KNIGHT LITE · 01</figcaption></figure>
+<figure class="gallery-item"><button type="button" aria-label="Enlarge Knight Lite photograph 2"><img src="photos/The%20Knight%20Lite/IMG_0758.jpeg" alt="The Knight Lite — photograph 2" loading="lazy"></button><figcaption>THE KNIGHT LITE · 02</figcaption></figure>
+</div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid"><div><img src="photos/branding/burnish-logo.png" alt="The Burnish Company" class="footer-logo"><p>Handcrafted leather & fine woodwork.</p></div><div class="footer-links"><a href="index.html#collections">Collections</a><a href="index.html#contact">Contact</a></div><div class="footer-meta"><span>© 2026 The Burnish Company</span><span>Made to be kept.</span></div></div></footer>
 <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Knight Lite photograph"><button type="button" aria-label="Close enlarged photograph">×</button><img alt="The Knight Lite enlarged view"></div>
 <script src="script.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded",async()=>{
- const gallery=document.getElementById("knight-gallery"),count=document.getElementById("photo-count");
- const lightbox=document.getElementById("gallery-lightbox"),large=lightbox.querySelector("img");
+document.addEventListener("DOMContentLoaded",()=>{
+ const lightbox=document.getElementById("gallery-lightbox"),large=document.querySelector("#gallery-lightbox img");
  const close=()=>lightbox.classList.remove("open");
  lightbox.querySelector("button").addEventListener("click",close);
  lightbox.addEventListener("click",e=>{if(e.target===lightbox)close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
- try{
-  const response=await fetch("https://api.github.com/repos/theburnishco/theburnishcompany.com/contents/photos/The%20Knight%20Lite?ref=main");
-  if(!response.ok)throw new Error("Unable to retrieve gallery photos");
-  const files=await response.json();
-  const photos=files.filter(file=>file.type==="file"&&/\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
-  count.textContent=photos.length+" PHOTOGRAPH"+(photos.length===1?"":"S");
-  if(!photos.length){gallery.className="gallery-message";gallery.innerHTML="<h2>Gallery coming soon.</h2><p>Photographs of The Knight Lite will appear here as they are added. Check back soon to see the finished piece from every angle.</p>";return}
-  gallery.className="gallery-grid";
-  photos.forEach((photo,index)=>{
-   const figure=document.createElement("figure");figure.className="gallery-item";
-   const button=document.createElement("button");button.type="button";button.setAttribute("aria-label","Enlarge photograph "+(index+1));
-   const img=document.createElement("img");img.src=photo.download_url;img.alt="The Knight Lite — photograph "+(index+1);img.loading="lazy";button.appendChild(img);
-   button.addEventListener("click",()=>{large.src=photo.download_url;large.alt=img.alt;lightbox.classList.add("open")});
-   const caption=document.createElement("figcaption");caption.textContent="THE KNIGHT LITE · "+String(index+1).padStart(2,"0");
-   figure.append(button,caption);gallery.appendChild(figure);
-  });
- }catch(error){count.textContent="GALLERY";gallery.className="gallery-message";gallery.innerHTML="<h2>Gallery temporarily unavailable.</h2><p>Please refresh the page in a moment. The photographs are stored with The Burnish Company.</p>";}
+ document.querySelectorAll(".gallery-item button").forEach(button=>button.addEventListener("click",()=>{
+  const img=button.querySelector("img");large.src=img.src;large.alt=img.alt;lightbox.classList.add("open");
+ }));
 });
 </script>
 </body>
