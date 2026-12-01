@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Straumann Gallery | The Burnish Company</title>
+<meta name="description" content="Explore The Straumann, individually handcrafted by The Burnish Company in North Carolina.">
+<link rel="canonical" href="https://theburnishcompany.com/the-straumann.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Burnish Company">
+<meta property="og:title" content="The Straumann | The Burnish Company">
+<meta property="og:description" content="A closer look at The Straumann, individually handcrafted by The Burnish Company.">
+<meta property="og:url" content="https://theburnishcompany.com/the-straumann.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.gallery-hero{min-height:0;padding:155px 0 55px;background:var(--cream)}.gallery-hero .eyebrow{margin-bottom:20px}.gallery-hero h1{font-size:clamp(58px,8vw,100px);line-height:.98}.gallery-hero h1 em{color:var(--leather);font-weight:400}.gallery-intro{max-width:660px;margin:24px 0 0;color:var(--muted);font-size:17px;line-height:1.8}
+.product-gallery{padding:70px 0 100px;background:var(--espresso);color:var(--cream);min-height:420px}.gallery-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.gallery-topline p{margin:0;color:#b9aea5;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.gallery-item{margin:0;min-width:0}.gallery-item button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:1px solid rgba(255,255,255,.16);background:#17100c;cursor:zoom-in;overflow:hidden}.gallery-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}.gallery-item button:hover img{transform:scale(1.035)}.gallery-item figcaption{padding:12px 2px 0;color:#d4c8bd;font-size:11px;letter-spacing:.1em}
+.gallery-message{padding:42px 28px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.035);text-align:center}.gallery-message h2{font-size:38px;margin-bottom:12px}.gallery-message p{max-width:500px;margin:0 auto;color:#b9aea5;font-size:14px;line-height:1.7}.gallery-loading{color:#b9aea5;font-size:13px}.gallery-lightbox{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,4,.94)}.gallery-lightbox.open{display:flex}.gallery-lightbox img{max-width:94vw;max-height:90vh;object-fit:contain}.gallery-lightbox button{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);background:transparent;color:white;font-size:27px;cursor:pointer}
+.back-link{display:inline-block;margin-top:30px;color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}.back-link span{color:var(--brass)}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-hero{padding-top:130px}}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr;gap:24px}.gallery-hero{padding:118px 0 45px}.gallery-hero h1{font-size:58px}.gallery-intro{font-size:16px}.product-gallery{padding:48px 0 70px}.gallery-topline{align-items:flex-start;flex-direction:column}.gallery-message{padding:32px 20px}}
+</style>
+</head>
+<body>
+<header class="site-header" id="top"><div class="nav wrap"><a class="brand" href="index.html" aria-label="The Burnish Company home"><span class="logo-mark"><img src="photos/branding/burnish-logo.png" alt="The Burnish Company" class="logo-image"></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span></button><nav id="main-navigation" class="main-navigation"><a href="index.html#collections">Collections</a><a href="the-straumann.html" aria-current="page">The Straumann</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main>
+<section class="gallery-hero"><div class="wrap"><p class="eyebrow">THE BURNISH COMPANY · LEATHER GOODS</p><h1>The <em>Straumann.</em></h1><p class="gallery-intro">Individually made, for an individual purpose. Explore the details, materials, and craftsmanship of The Straumann.</p><a class="back-link" href="index.html#collections"><span>←</span> Back to The Burnish Company</a></div></section>
+<section class="product-gallery"><div class="wrap"><div class="gallery-topline"><p>THE KNIGHT LITE · PHOTO GALLERY</p><p id="photo-count">Loading photographs…</p></div><div id="straumann-gallery" class="gallery-loading" aria-live="polite">Loading gallery photographs…</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><img src="photos/branding/burnish-logo.png" alt="The Burnish Company" class="footer-logo"><p>Handcrafted leather & fine woodwork.</p></div><div class="footer-links"><a href="index.html#collections">Collections</a><a href="index.html#contact">Contact</a></div><div class="footer-meta"><span>© 2026 The Burnish Company</span><span>Made to be kept.</span></div></div></footer>
+<div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Straumann photograph"><button type="button" aria-label="Close enlarged photograph">×</button><img alt="The Straumann enlarged view"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",async()=>{
+ const gallery=document.getElementById("straumann-gallery"),count=document.getElementById("photo-count");
+ const lightbox=document.getElementById("gallery-lightbox"),large=lightbox.querySelector("img");
+ const close=()=>lightbox.classList.remove("open");
+ lightbox.querySelector("button").addEventListener("click",close);
+ lightbox.addEventListener("click",e=>{if(e.target===lightbox)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ try{
+  const response=await fetch("https://api.github.com/repos/theburnishco/theburnishcompany.com/contents/photos/The%20Knight%20Lite?ref=main");
+  if(!response.ok)throw new Error("Unable to retrieve gallery photos");
+  const files=await response.json();
+  const photos=files.filter(file=>file.type==="file"&&/\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  count.textContent=photos.length+" PHOTOGRAPH"+(photos.length===1?"":"S");
+  if(!photos.length){gallery.className="gallery-message";gallery.innerHTML="<h2>Gallery coming soon.</h2><p>Photographs of The Straumann will appear here as they are added. Check back soon to see the finished piece from every angle.</p>";return}
+  gallery.className="gallery-grid";
+  photos.forEach((photo,index)=>{
+   const figure=document.createElement("figure");figure.className="gallery-item";
+   const button=document.createElement("button");button.type="button";button.setAttribute("aria-label","Enlarge photograph "+(index+1));
+   const img=document.createElement("img");img.src=photo.download_url;img.alt="The Straumann — photograph "+(index+1);img.loading="lazy";button.appendChild(img);
+   button.addEventListener("click",()=>{large.src=photo.download_url;large.alt=img.alt;lightbox.classList.add("open")});
+   const caption=document.createElement("figcaption");caption.textContent="THE KNIGHT LITE · "+String(index+1).padStart(2,"0");
+   figure.append(button,caption);gallery.appendChild(figure);
+  });
+ }catch(error){count.textContent="GALLERY";gallery.className="gallery-message";gallery.innerHTML="<h2>Gallery temporarily unavailable.</h2><p>Please refresh the page in a moment. The photographs are stored with The Burnish Company.</p>";}
+});
+</script>
+</body>
+</html>
