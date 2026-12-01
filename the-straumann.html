@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  lightbox.addEventListener("click",e=>{if(e.target===lightbox)close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
  try{
-  const response=await fetch("https://api.github.com/repos/theburnishco/theburnishcompany.com/contents/photos/The%20Knight%20Lite?ref=main");
+  const response=await fetch("https://api.github.com/repos/theburnishco/theburnishcompany.com/contents/photos/The%20Straumann?ref=main");
   if(!response.ok)throw new Error("Unable to retrieve gallery photos");
   const files=await response.json();
   const photos=files.filter(file=>file.type==="file"&&/\.(jpe?g|png|webp|gif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
